@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bomb Threat Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Bomb Threat Detection</h1>
+        <form method="POST">
+            <label for="text">Enter the message to check:</label>
+            <textarea id="text" name="text" placeholder="Enter text here..." required>{{ text }}</textarea>
+            <button type="submit">Check Threat</button>
+        </form>
+
+        {% if prediction %}
+            <div class="result {{ prediction|lower }}">
+                <h2>Prediction: {{ prediction }}</h2>
+                <p>Confidence: {{ confidence|round(4) }}</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
+
